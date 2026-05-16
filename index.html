@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UP2 Safar Travel - Penyelenggara Umroh dan Wisata Halal terpercaya dengan izin resmi, fasilitas premium, dan pelayanan profesional.">
+    <title>UP2 Safar Travel - Premium Umroh & Wisata Halal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669', // Emerald Green Primary
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706', // Premium Gold
+                        },
+                        sand: {
+                            50: '#fdfbf7', // Soft beige bg
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#57534e',
+                        },
+                        dark: '#0f172a' // Elegant dark slate
+                    },
+                    boxShadow: {
+                        'glow-brand': '0 0 25px rgba(5, 150, 105, 0.4)',
+                        'glow-gold': '0 0 20px rgba(217, 119, 6, 0.3)',
+                        'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glassmorphism & Navbar */
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.4s ease-in-out;
+        }
+        .glass-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 10px 30px -10px rgba(5, 150, 105, 0.08);
+            border-bottom: 1px solid rgba(209, 250, 229, 0.8);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--tw-shadow-glass);
+        }
+
+        /* Animations */
+        .wa-float { animation: bounce-slight 3s infinite ease-in-out; }
+        @keyframes bounce-slight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float-slow { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 6s ease-in-out infinite; animation-delay: 3s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Nav Link Underline */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #059669;
+            transition: width 0.3s ease-in-out;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Custom Gradients */
+        .bg-islamic-gradient {
+            background: linear-gradient(135deg, #fdfbf7 0%, #ecfdf5 50%, #fef3c7 100%);
+        }
+        
+        .bg-emerald-gold {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #d97706 100%);
+        }
+
+        /* Marquee Animation */
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: scroll-left 25s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* FAQ Accordion */
+        .faq-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, margin 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-content.open {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+        .faq-icon { transition: transform 0.3s ease-in-out; }
+        .faq-icon.open { transform: rotate(180deg); }
+    </style>
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body class="font-sans text-gray-600 antialiased bg-sand-50 selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- ================= 1. STICKY NAVBAR ================= -->
+    <nav id="navbar" class="fixed w-full z-[100] glass-nav h-20 transition-all duration-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+            <div id="nav-container" class="flex justify-between items-center h-full transition-all duration-300">
+                <!-- Brand Logo -->
+                <div class="flex items-center">
+                    <a href="javascript:void(0);" onclick="window.scrollTo(0,0);" class="flex-shrink-0 flex items-center gap-2 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-700 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-glow-brand group-hover:scale-105 transition-transform duration-300 rotate-3">
+                            <i class="fas fa-kaaba -rotate-3 text-xl"></i>
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight text-dark">
+                            UP2 <span class="font-bold text-brand-700">Safar Travel</span>
+                        </span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-7">
+                    <a href="#tentang" class="nav-link text-sm text-dark hover:text-brand-600 font-semibold transition-colors">Tentang</a>
+                    <a href="#paket" class="nav-link text-sm text-dark hover:text-brand-600 font-semibold transition-colors">Paket</a>
+                    <a href="#jadwal" class="nav-link text-sm text-dark hover:text-brand-600 font-semibold transition-colors">Jadwal</a>
+                    <a href="#galeri" class="nav-link text-sm text-dark hover:text-brand-600 font-semibold transition-colors">Galeri</a>
+                    <a href="#testimoni" class="nav-link text-sm text-dark hover:text-brand-600 font-semibold transition-colors">Testimoni</a>
+                    <a href="#faq" class="nav-link text-sm text-dark hover:text-brand-600 font-semibold transition-colors">FAQ</a>
+                    
+                    <div class="pl-5 border-l border-brand-200 flex items-center relative group/btn">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-brand-400 to-gold-400 rounded-full blur opacity-40 group-hover/btn:opacity-100 transition duration-500 animate-pulse-glow"></div>
+                        <a href="https://wa.link/i8w855" target="_blank" class="relative bg-dark hover:bg-gray-900 text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all transform hover:-translate-y-0.5 flex items-center gap-2 shadow-lg border border-gray-800">
+                            Booking Konsultasi <i class="fab fa-whatsapp text-brand-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-dark hover:text-brand-600 focus:outline-none p-2 transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-brand-50 absolute w-full shadow-2xl pb-6">
+            <div class="px-4 pt-4 space-y-1">
+                <a href="#tentang" class="block px-4 py-3 text-base font-semibold text-dark hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Tentang</a>
+                <a href="#paket" class="block px-4 py-3 text-base font-semibold text-dark hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Paket</a>
+                <a href="#jadwal" class="block px-4 py-3 text-base font-semibold text-dark hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Jadwal</a>
+                <a href="#galeri" class="block px-4 py-3 text-base font-semibold text-dark hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Galeri</a>
+                <a href="#testimoni" class="block px-4 py-3 text-base font-semibold text-dark hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Testimoni</a>
+                <a href="#faq" class="block px-4 py-3 text-base font-semibold text-dark hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">FAQ</a>
+                <div class="pt-4 px-2">
+                    <a href="https://wa.link/i8w855" target="_blank" class="block text-center w-full py-3 text-base font-bold text-white bg-dark rounded-xl shadow-md">Booking Konsultasi</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-islamic-gradient border-b border-sand-200">
+        <!-- Decorative Background -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+            <div class="absolute -top-32 -right-32 w-[40rem] h-[40rem] bg-brand-200/40 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-0 -left-20 w-[30rem] h-[30rem] bg-gold-200/30 rounded-full blur-[100px]"></div>
+            <!-- Subtly placed Islamic Star/Geometric shape in background -->
+            <div class="absolute top-1/4 left-1/4 opacity-[0.03] text-[30rem] text-brand-900 pointer-events-none -z-10 transform -translate-x-1/2 -translate-y-1/2">
+                <i class="fas fa-star-and-crescent"></i>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+                
+                <!-- Left: Typography & CTA -->
+                <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                    <p class="text-[10px] md:text-xs text-gold-600 font-extrabold uppercase tracking-[0.2em] mb-4 opacity-90">
+                        Demo Template Landing Page Travel - UP2WebKit
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-brand-700 font-bold text-xs mb-6 uppercase tracking-widest border border-white">
+                        <i class="fas fa-mosque text-brand-500"></i> Premium Islamic Travel
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-dark tracking-tight leading-[1.15]">
+                        Perjalanan Ibadah,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-gold-500">Lebih Nyaman & Berkesan</span>
+                    </h1>
+                    <p class="mt-6 text-base text-gray-600 sm:text-lg lg:text-xl lg:max-w-lg leading-relaxed">
+                        Nikmati pengalaman umroh dan wisata halal dengan pelayanan profesional, fasilitas premium, dan pendamping ibadah terpercaya.
+                    </p>
+                    
+                    <!-- Trust Badges Inline -->
+                    <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4 text-xs font-bold text-dark">
+                        <div class="flex items-center gap-1.5"><i class="fas fa-certificate text-gold-500 text-sm"></i> Izin Resmi Kemenag</div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-star text-gold-500 text-sm"></i> Hotel Bintang 5</div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-users text-gold-500 text-sm"></i> 5000+ Jamaah</div>
+                    </div>
+
+                    <div class="mt-10 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.link/i8w855" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-full text-white bg-brand-600 hover:bg-brand-700 transition-all shadow-[0_8px_25px_rgba(5,150,105,0.4)] transform hover:-translate-y-1">
+                            <i class="fab fa-whatsapp mr-2 text-xl"></i> Booking via WhatsApp
+                        </a>
+                        <a href="#paket" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 border border-brand-200 text-base font-bold rounded-full text-brand-700 bg-white/70 hover:bg-white hover:border-brand-300 transition-all shadow-sm hover:shadow-md backdrop-blur-sm">
+                            Lihat Paket Umroh
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Visual & Floating Cards -->
+                <div class="mt-16 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6 lg:flex lg:items-center">
+                    <div class="relative mx-auto w-full lg:max-w-md">
+                        <!-- Main Cinematic Image (More Emotional/Human Focus) -->
+                        <div class="relative z-10 rounded-[2.5rem] rounded-tr-[5rem] rounded-bl-[5rem] overflow-hidden shadow-[0_20px_50px_rgba(5,150,105,0.15)] group border-4 border-white">
+                            <img class="w-full h-full object-cover aspect-[4/5] group-hover:scale-105 transition-transform duration-1000" src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=800&q=80" alt="Cinematic Mecca Kaabah Jamaah">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                        
+                        <!-- Floating Card 1: Kemenag -->
+                        <div class="absolute top-10 -left-6 sm:-left-10 glass-card p-4 rounded-2xl hidden sm:flex items-center gap-3 animate-float-slow z-20">
+                            <div class="w-10 h-10 bg-white text-brand-600 rounded-full flex items-center justify-center shadow-md border border-brand-100">
+                                <i class="fas fa-shield-alt text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-extrabold text-dark leading-tight">Terdaftar</p>
+                                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Resmi Kemenag RI</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card 2: Harga Mulai -->
+                        <div class="absolute bottom-20 -right-4 sm:-right-8 glass-card p-4 rounded-2xl hidden sm:flex items-center gap-3 animate-float-delayed z-20">
+                            <div class="w-10 h-10 bg-gradient-to-br from-gold-400 to-gold-600 text-white rounded-full flex items-center justify-center shadow-glow-gold">
+                                <i class="fas fa-tag text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Harga Mulai</p>
+                                <p class="text-sm font-extrabold text-dark leading-tight">Rp 29 Jutaan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2.5 PARTNER MASKAPAI (NEW) ================= -->
+    <div class="bg-white py-10 border-b border-sand-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-6">Partner Maskapai & Hotel Premium</p>
+            
+            <div class="relative w-full overflow-hidden">
+                <div class="animate-marquee flex items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all duration-500 pr-12 md:pr-24">
+                    <!-- Logos Set 1 -->
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-plane-departure text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif tracking-tighter whitespace-nowrap">Garuda Indonesia</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-star-and-crescent text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif tracking-widest">SAUDIA</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-globe text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif">Emirates</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-moon text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif tracking-tight whitespace-nowrap">TURKISH AIRLINES</span>
+                    </div>
+                    <!-- Logos Set 2 (Duplicate for continuous loop) -->
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-plane-departure text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif tracking-tighter whitespace-nowrap">Garuda Indonesia</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-star-and-crescent text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif tracking-widest">SAUDIA</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-globe text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif">Emirates</span>
+                    </div>
+                    <div class="flex items-center gap-2 group cursor-pointer transition-transform transform hover:scale-105">
+                        <i class="fas fa-moon text-xl"></i>
+                        <span class="text-xl md:text-2xl font-bold font-serif tracking-tight whitespace-nowrap">TURKISH AIRLINES</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 3. TRUST & KEUNGGULAN ================= -->
+    <section id="tentang" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-600 font-bold tracking-widest text-sm uppercase mb-3 block">Keunggulan Pelayanan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-dark mb-4 tracking-tight">Kenapa Memilih UP2 Safar Travel?</h2>
+                <p class="text-gray-500 text-lg">Kami berkomitmen memberikan pelayanan sepenuh hati untuk memastikan ibadah Anda khusyuk, nyaman, dan mabrur.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-sand-50 p-8 rounded-3xl border border-sand-200 hover:border-brand-200 hover:shadow-[0_10px_40px_rgba(5,150,105,0.08)] transition-all duration-300 transform hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 bg-white text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-brand-50 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Izin Resmi Kemenag</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Terdaftar resmi sebagai Penyelenggara Perjalanan Ibadah Umrah (PPIU), memastikan keamanan dana Anda.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-sand-50 p-8 rounded-3xl border border-sand-200 hover:border-brand-200 hover:shadow-[0_10px_40px_rgba(5,150,105,0.08)] transition-all duration-300 transform hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 bg-white text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-brand-50 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Hotel Dekat Masjid</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Fasilitas akomodasi hotel bintang 4 & 5 terbaik di pelataran Masjidil Haram dan Masjid Nabawi.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-sand-50 p-8 rounded-3xl border border-sand-200 hover:border-brand-200 hover:shadow-[0_10px_40px_rgba(5,150,105,0.08)] transition-all duration-300 transform hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 bg-white text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-brand-50 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Muthawif Berpengalaman</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Didampingi Ustadz pembimbing ibadah yang berilmu, berpengalaman, dan sabar selama di Tanah Suci.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-sand-50 p-8 rounded-3xl border border-sand-200 hover:border-brand-200 hover:shadow-[0_10px_40px_rgba(5,150,105,0.08)] transition-all duration-300 transform hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 bg-white text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-brand-50 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Jadwal Keberangkatan Pasti</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Tiket pesawat dan visa diurus sejak awal, menjamin kepastian tanggal berangkat untuk Anda.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-sand-50 p-8 rounded-3xl border border-sand-200 hover:border-brand-200 hover:shadow-[0_10px_40px_rgba(5,150,105,0.08)] transition-all duration-300 transform hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 bg-white text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-brand-50 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Fasilitas Eksekutif</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Transportasi bus eksklusif Full AC terbaru, perlengkapan ibadah premium, dan handling bandara.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-sand-50 p-8 rounded-3xl border border-sand-200 hover:border-brand-200 hover:shadow-[0_10px_40px_rgba(5,150,105,0.08)] transition-all duration-300 transform hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 bg-white text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm border border-brand-50 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Layanan Sepenuh Hati</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Tim customer service siap sedia membantu proses administrasi Anda dari pendaftaran hingga kepulangan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. PAKET UMROH / TRAVEL ================= -->
+    <section id="paket" class="py-24 bg-sand-50 border-t border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-600 font-bold tracking-widest text-sm uppercase mb-3 block">Katalog Perjalanan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-dark tracking-tight mb-4">Pilihan Paket Ibadah</h2>
+                <p class="text-gray-500 text-lg">Sesuaikan perjalanan Anda dengan pilihan paket yang dirancang untuk memberikan kenyamanan maksimal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Package 1 -->
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] border border-sand-100 group transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=600&q=80" alt="Umroh Reguler" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-dark mb-1">Paket Reguler (9 Hari)</h3>
+                        <p class="text-xs text-gray-400 font-bold mb-5 uppercase tracking-wider">Makkah & Madinah</p>
+                        
+                        <div class="mb-6 space-y-3 flex-grow">
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Hotel *4 (Setaraf)</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Penerbangan Direct</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Makan 3x Sehari (Menu Indo)</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Free Perlengkapan VIP</span></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">Harga Mulai</p>
+                            <p class="text-2xl font-extrabold text-brand-600 mb-4">Rp 29.5 Juta</p>
+                            <a href="https://wa.link/i8w855" target="_blank" class="w-full inline-flex items-center justify-center px-4 py-3 bg-sand-100 text-brand-700 rounded-xl font-bold text-sm hover:bg-brand-600 hover:text-white transition-colors border border-brand-100 hover:border-transparent group/cta">
+                                Konsultasi Paket <i class="fas fa-arrow-right ml-2 transition-transform group-hover/cta:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 2 (VIP/Best Seller) -->
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-lg border-2 border-gold-400 group transition-all duration-300 flex flex-col relative transform md:-translate-y-2 z-10">
+                    <div class="absolute top-4 right-4 bg-gradient-to-r from-gold-400 to-gold-600 text-white px-3 py-1.5 rounded-full text-[10px] font-bold shadow-lg shadow-gold-500/40 uppercase tracking-wider z-20">
+                        Best Seller
+                    </div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://lh3.googleusercontent.com/d/1FqaPD4tr18VNJ3r9XTdi5hSiGT7BP5eb" alt="Hotel Zamzam Tower Makkah - Umroh VIP" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow bg-gradient-to-b from-white to-gold-50/30">
+                        <h3 class="text-xl font-extrabold text-dark mb-1">Paket VIP (12 Hari)</h3>
+                        <p class="text-xs text-gold-600 font-bold mb-5 uppercase tracking-wider">Premium Experience</p>
+                        
+                        <div class="mb-6 space-y-3 flex-grow">
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-star text-gold-500 mt-1 mr-2 text-xs"></i> <span>Hotel *5 (Zamzam Tower/Setaraf)</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-star text-gold-500 mt-1 mr-2 text-xs"></i> <span>Penerbangan Saudia (Direct)</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-star text-gold-500 mt-1 mr-2 text-xs"></i> <span>Kereta Cepat Haramain</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-star text-gold-500 mt-1 mr-2 text-xs"></i> <span>Muthawif VIP Khusus</span></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gold-100">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">Harga Mulai</p>
+                            <p class="text-2xl font-extrabold text-dark mb-4">Rp 42.5 Juta</p>
+                            <a href="https://wa.link/i8w855" target="_blank" class="w-full inline-flex items-center justify-center px-4 py-3 bg-gradient-to-r from-gold-500 to-gold-600 text-white rounded-xl font-bold text-sm hover:from-gold-600 hover:to-gold-700 transition-all shadow-md shadow-gold-500/20 group/cta">
+                                Ambil Promo <i class="fas fa-arrow-right ml-2 transition-transform group-hover/cta:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] border border-sand-100 group transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=600&q=80" alt="Umroh Plus Turki" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-dark mb-1">Plus Turki (12 Hari)</h3>
+                        <p class="text-xs text-gray-400 font-bold mb-5 uppercase tracking-wider">Umroh + Wisata Halal</p>
+                        
+                        <div class="mb-6 space-y-3 flex-grow">
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Hotel *4/5</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>3 Hari City Tour Istanbul</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Bosphorus Cruise</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Include Visa Turki</span></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">Harga Mulai</p>
+                            <p class="text-2xl font-extrabold text-brand-600 mb-4">Rp 38.0 Juta</p>
+                            <a href="https://wa.link/i8w855" target="_blank" class="w-full inline-flex items-center justify-center px-4 py-3 bg-sand-100 text-brand-700 rounded-xl font-bold text-sm hover:bg-brand-600 hover:text-white transition-colors border border-brand-100 hover:border-transparent group/cta">
+                                Booking Paket <i class="fas fa-arrow-right ml-2 transition-transform group-hover/cta:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 4 -->
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] border border-sand-100 group transition-all duration-300 flex flex-col relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80" alt="Umroh Family" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 bg-brand-500 text-white px-3 py-1.5 rounded-full text-[10px] font-bold shadow-md uppercase tracking-wider">
+                            Private
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-extrabold text-dark mb-1">Family Private</h3>
+                        <p class="text-xs text-gray-400 font-bold mb-5 uppercase tracking-wider">Khusus Keluarga</p>
+                        
+                        <div class="mb-6 space-y-3 flex-grow">
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Custom Itinerary (Fleksibel)</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Mobil Hiace/GMC Private</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Muthawif Standby 24/7</span></div>
+                            <div class="flex items-start text-sm text-gray-600"><i class="fas fa-check text-brand-500 mt-1 mr-2 text-xs"></i> <span>Min. Keberangkatan 5 Pax</span></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">Harga Mulai</p>
+                            <p class="text-2xl font-extrabold text-brand-600 mb-4">By Request</p>
+                            <a href="https://wa.link/i8w855" target="_blank" class="w-full inline-flex items-center justify-center px-4 py-3 bg-sand-100 text-brand-700 rounded-xl font-bold text-sm hover:bg-brand-600 hover:text-white transition-colors border border-brand-100 hover:border-transparent group/cta">
+                                Tanya Seat <i class="fas fa-arrow-right ml-2 transition-transform group-hover/cta:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. JADWAL KEBERANGKATAN ================= -->
+    <section id="jadwal" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-brand-600 font-bold tracking-widest text-sm uppercase mb-3 block">Rencana Perjalanan</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-dark tracking-tight">Jadwal Keberangkatan Terdekat</h2>
+                </div>
+                <a href="https://wa.link/i8w855" target="_blank" class="hidden md:inline-flex items-center px-6 py-2.5 bg-white border-2 border-brand-100 text-brand-600 font-bold rounded-full hover:bg-brand-50 hover:border-brand-300 transition-colors">
+                    Minta Jadwal Lengkap PDF <i class="fas fa-download ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Schedule Table / List (Mobile responsive stacked style) -->
+            <div class="space-y-4">
+                
+                <!-- Schedule Row 1 -->
+                <div class="bg-sand-50 rounded-2xl p-5 md:p-6 border border-sand-200 flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-6 w-full md:w-auto">
+                        <div class="bg-brand-600 text-white rounded-xl w-16 h-16 flex flex-col items-center justify-center shadow-md flex-shrink-0">
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-90">Okt</span>
+                            <span class="text-xl font-extrabold">24</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark text-lg mb-1">Paket Reguler (9 Hari)</h4>
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 font-medium">
+                                <span class="flex items-center gap-1"><i class="fas fa-plane text-gray-400"></i> Saudia Airlines</span>
+                                <span class="hidden md:inline">•</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-hotel text-gray-400"></i> Hotel Bintang 4</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 w-full md:w-auto pt-4 border-t border-sand-200 md:border-t-0 md:pt-0">
+                        <div class="text-center md:text-right w-full md:w-auto flex justify-between md:block">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider block mb-1">Sisa Kuota</span>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                                8 Seat Lagi
+                            </span>
+                        </div>
+                        <div class="text-center md:text-right w-full md:w-auto flex justify-between md:block items-end">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider block mb-1">Harga</span>
+                            <span class="text-xl font-extrabold text-brand-600">Rp 29.5 Jt</span>
+                        </div>
+                        <a href="https://wa.link/i8w855" class="w-full md:w-auto text-center px-6 py-2.5 bg-dark text-white text-sm font-bold rounded-xl hover:bg-gray-800 transition-colors shadow-sm whitespace-nowrap">
+                            Booking
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Schedule Row 2 -->
+                <div class="bg-sand-50 rounded-2xl p-5 md:p-6 border border-sand-200 flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-6 w-full md:w-auto">
+                        <div class="bg-gradient-to-br from-gold-500 to-gold-600 text-white rounded-xl w-16 h-16 flex flex-col items-center justify-center shadow-md flex-shrink-0">
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-90">Nov</span>
+                            <span class="text-xl font-extrabold">12</span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-dark text-lg">Paket VIP (12 Hari)</h4>
+                                <span class="bg-gold-100 text-gold-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Premium</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 font-medium">
+                                <span class="flex items-center gap-1"><i class="fas fa-plane text-gray-400"></i> Garuda Indonesia</span>
+                                <span class="hidden md:inline">•</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-hotel text-gray-400"></i> Zamzam Tower *5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 w-full md:w-auto pt-4 border-t border-sand-200 md:border-t-0 md:pt-0">
+                        <div class="text-center md:text-right w-full md:w-auto flex justify-between md:block">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider block mb-1">Sisa Kuota</span>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-800 border border-brand-200">
+                                Tersedia
+                            </span>
+                        </div>
+                        <div class="text-center md:text-right w-full md:w-auto flex justify-between md:block items-end">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider block mb-1">Harga</span>
+                            <span class="text-xl font-extrabold text-brand-600">Rp 42.5 Jt</span>
+                        </div>
+                        <a href="https://wa.link/i8w855" class="w-full md:w-auto text-center px-6 py-2.5 bg-dark text-white text-sm font-bold rounded-xl hover:bg-gray-800 transition-colors shadow-sm whitespace-nowrap">
+                            Booking
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Schedule Row 3 -->
+                <div class="bg-sand-50 rounded-2xl p-5 md:p-6 border border-sand-200 flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-md transition-shadow opacity-75">
+                    <div class="flex items-center gap-6 w-full md:w-auto">
+                        <div class="bg-gray-400 text-white rounded-xl w-16 h-16 flex flex-col items-center justify-center shadow-md flex-shrink-0">
+                            <span class="text-xs font-bold uppercase tracking-wider opacity-90">Des</span>
+                            <span class="text-xl font-extrabold">05</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark text-lg mb-1">Plus Turki (12 Hari)</h4>
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 font-medium">
+                                <span class="flex items-center gap-1"><i class="fas fa-plane text-gray-400"></i> Turkish Airlines</span>
+                                <span class="hidden md:inline">•</span>
+                                <span class="flex items-center gap-1"><i class="fas fa-hotel text-gray-400"></i> Hotel Bintang 4/5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 w-full md:w-auto pt-4 border-t border-sand-200 md:border-t-0 md:pt-0">
+                        <div class="text-center md:text-right w-full md:w-auto flex justify-between md:block">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider block mb-1">Sisa Kuota</span>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200">
+                                FULL BOOKED
+                            </span>
+                        </div>
+                        <div class="text-center md:text-right w-full md:w-auto flex justify-between md:block items-end">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider block mb-1">Harga</span>
+                            <span class="text-xl font-extrabold text-gray-500 line-through">Rp 38.0 Jt</span>
+                        </div>
+                        <button disabled class="w-full md:w-auto text-center px-6 py-2.5 bg-gray-200 text-gray-400 text-sm font-bold rounded-xl cursor-not-allowed whitespace-nowrap">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                <a href="https://wa.link/i8w855" target="_blank" class="inline-flex items-center text-brand-600 font-bold text-sm">Minta Jadwal Lengkap (PDF) <i class="fas fa-download ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. GALERI PERJALANAN (HUMAN & EMOTIONAL) ================= -->
+    <section id="galeri" class="py-24 bg-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-500 font-bold tracking-widest text-sm uppercase mb-3 block">Galeri Kenangan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">Momen Indah di Tanah Suci</h2>
+                <p class="text-gray-400 text-lg">Cuplikan perjalanan spiritual yang penuh khidmat dan persaudaraan bersama jamaah UP2 Safar.</p>
+            </div>
+
+            <!-- Masonry-style Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Large Image (Spans 2 cols, 2 rows) -->
+                <div class="col-span-2 row-span-2 rounded-[2rem] overflow-hidden relative group aspect-square">
+                    <img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=800&q=80" alt="Kekhusyukan Berdoa di Depan Ka'bah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg md:text-xl">Kekhusyukan Berdoa di Hadapan Ka'bah</span>
+                    </div>
+                </div>
+                
+                <!-- Normal Images -->
+                <div class="rounded-[1.5rem] overflow-hidden relative group aspect-square">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=400&q=80" alt="Airport Keberangkatan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-bold text-sm">Suasana Keberangkatan Bandara</span>
+                    </div>
+                </div>
+                <div class="rounded-[1.5rem] overflow-hidden relative group aspect-square">
+                    <img src="https://lh3.googleusercontent.com/d/1xY9DlIifUateA1NS1ksIjkfVO1LF4ZPV" alt="Jamaah Lansia Beribadah di Mekah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-bold text-sm">Pendampingan Penuh Jamaah Lansia</span>
+                    </div>
+                </div>
+                
+                <!-- Spans 2 cols horizontally -->
+                <div class="col-span-2 md:col-span-2 rounded-[1.5rem] overflow-hidden relative group aspect-[2/1]">
+                    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80" alt="City Tour Turki" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-bold">Kebersamaan Jamaah di City Tour Istanbul (Plus Turki)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center text-gold-400 hover:text-gold-300 font-bold transition-colors">
+                    Lihat Lebih Banyak Dokumentasi <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. TESTIMONIAL JAMAAH ================= -->
+    <section id="testimoni" class="py-24 bg-sand-50 relative overflow-hidden border-t border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-brand-600 font-bold tracking-widest text-sm uppercase mb-3 block">Testimoni Alumni</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-dark tracking-tight">Apa Kata Mereka?</h2>
+                <p class="mt-4 text-gray-500">Pengalaman nyata dari para jamaah yang telah mempercayakan perjalanannya bersama kami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white rounded-[2rem] p-8 border border-sand-200 shadow-sm hover:shadow-[0_15px_40px_rgba(5,150,105,0.08)] transition-all duration-300 relative">
+                    <div class="flex text-gold-500 text-sm mb-5 drop-shadow-[0_0_8px_rgba(244,180,26,0.3)]">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic text-sm leading-relaxed mb-8">"Alhamdulillah perjalanan umroh sekeluarga sangat lancar. Hotel di Makkah benar-benar persis di depan pelataran, sangat memudahkan orang tua kami untuk beribadah."</p>
+                    <div class="flex items-center pt-6 border-t border-gray-100">
+                        <img src="https://ui-avatars.com/api/?name=Keluarga+Bapak+Hasan&background=d1fae5&color=065f46" alt="Avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-100">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <h4 class="font-bold text-dark text-sm">Kel. Bpk Hasan</h4>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-brand-600 text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-check-circle"></i> Jamaah Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white rounded-[2rem] p-8 border border-sand-200 shadow-sm hover:shadow-[0_15px_40px_rgba(5,150,105,0.08)] transition-all duration-300 relative transform md:-translate-y-4">
+                    <div class="flex text-gold-500 text-sm mb-5 drop-shadow-[0_0_8px_rgba(244,180,26,0.3)]">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic text-sm leading-relaxed mb-8">"Muthawifnya sangat sabar membimbing dari awal manasik sampai tawaf wada. Makanannya juga menu nusantara jadi cocok di lidah. InshaAllah next bawa rombongan lagi."</p>
+                    <div class="flex items-center pt-6 border-t border-gray-100">
+                        <img src="https://ui-avatars.com/api/?name=Ibu+Aisyah&background=fef3c7&color=b45309" alt="Avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-gold-100">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <h4 class="font-bold text-dark text-sm">Ibu Aisyah</h4>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-brand-600 text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-check-circle"></i> Jamaah Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white rounded-[2rem] p-8 border border-sand-200 shadow-sm hover:shadow-[0_15px_40px_rgba(5,150,105,0.08)] transition-all duration-300 relative">
+                    <div class="flex text-gold-500 text-sm mb-5 drop-shadow-[0_0_8px_rgba(244,180,26,0.3)]">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic text-sm leading-relaxed mb-8">"Luar biasa UP2 Safar. Janji fasilitas sesuai dengan yang diberikan. Handling di bandara cepat, bus di sana baru dan sangat nyaman. Sukses terus!"</p>
+                    <div class="flex items-center pt-6 border-t border-gray-100">
+                        <img src="https://ui-avatars.com/api/?name=Bapak+Rizky&background=d1fae5&color=065f46" alt="Avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-brand-100">
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <h4 class="font-bold text-dark text-sm">Bpk. Rizky Pratama</h4>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-brand-600 text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-check-circle"></i> Jamaah Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8. PROMO SECTION ================= -->
+    <section class="py-10 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-emerald-gold rounded-[2.5rem] p-10 md:p-14 relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between">
+                
+                <!-- Background decor -->
+                <div class="absolute -right-20 top-0 w-96 h-96 bg-brand-400 rounded-full mix-blend-overlay filter blur-[100px] opacity-50"></div>
+                <div class="absolute -left-20 bottom-0 w-72 h-72 bg-gold-400 rounded-full mix-blend-overlay filter blur-[80px] opacity-40"></div>
+                
+                <!-- Left: Promo Text -->
+                <div class="relative z-10 text-center md:text-left md:w-1/2 mb-10 md:mb-0">
+                    <div class="inline-flex items-center gap-2 bg-yellow-400/20 text-yellow-300 drop-shadow-[0_0_8px_rgba(253,224,71,0.8)] px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest mb-6 border border-yellow-300/50 backdrop-blur-sm">
+                        <i class="fas fa-gift"></i> Promo Terbatas
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">Promo Umroh <br><span class="text-gold-400">Akhir Tahun 2026</span></h2>
+                    
+                    <ul class="text-left text-brand-50 space-y-3 mb-8 max-w-sm mx-auto md:mx-0 font-medium">
+                        <li class="flex items-start"><i class="fas fa-check text-gold-400 mt-1 mr-3"></i> <span>Cashback Pendaftaran Rp 1 Juta</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-gold-400 mt-1 mr-3"></i> <span>Gratis Biaya Handling & Perlengkapan</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-gold-400 mt-1 mr-3"></i> <span>Tersedia program <strong>Cicilan Syariah</strong></span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-gold-400 mt-1 mr-3"></i> <span>Bonus Kereta Cepat Thaif</span></li>
+                    </ul>
+
+                    <a href="https://wa.link/i8w855" target="_blank" class="inline-flex items-center justify-center px-8 py-4 font-bold rounded-full text-brand-900 bg-gold-400 hover:bg-gold-300 shadow-[0_0_20px_rgba(251,191,36,0.4)] transition-all transform hover:-translate-y-1 w-full sm:w-auto">
+                        Ambil Promo Sekarang <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Right: Countdown -->
+                <div class="relative z-10 bg-dark/40 backdrop-blur-md border border-white/20 p-8 rounded-[2rem] w-full md:w-auto flex flex-col items-center">
+                    <p class="text-brand-50 text-sm font-bold uppercase tracking-widest mb-6">Promo Berakhir Dalam:</p>
+                    <div class="flex gap-4 text-center">
+                        <div>
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20 shadow-inner mb-2">
+                                <span class="text-3xl font-extrabold text-white" id="days">05</span>
+                            </div>
+                            <span class="text-[10px] text-brand-100 font-bold uppercase tracking-wider">Hari</span>
+                        </div>
+                        <div>
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20 shadow-inner mb-2">
+                                <span class="text-3xl font-extrabold text-white" id="hours">12</span>
+                            </div>
+                            <span class="text-[10px] text-brand-100 font-bold uppercase tracking-wider">Jam</span>
+                        </div>
+                        <div>
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gold-500/80 rounded-2xl flex items-center justify-center border border-gold-400/50 shadow-inner shadow-gold-400/20 mb-2">
+                                <span class="text-3xl font-extrabold text-white" id="minutes">30</span>
+                            </div>
+                            <span class="text-[10px] text-gold-200 font-bold uppercase tracking-wider">Menit</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 9. FAQ ================= -->
+    <section id="faq" class="py-20 bg-white border-t border-sand-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-dark tracking-tight">Pertanyaan Seputar Umroh</h2>
+                <p class="mt-4 text-gray-500">Hal yang paling sering ditanyakan oleh calon tamu Allah sebelum mendaftar.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-sand-50 rounded-2xl border border-sand-200 shadow-sm overflow-hidden transition-colors hover:border-brand-200">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-dark">Apakah travel ini memiliki izin resmi?</span>
+                        <i class="fas fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0 text-gray-600 text-sm leading-relaxed">
+                        <p class="pb-5">Ya, UP2 Safar Travel telah memiliki Izin Resmi Penyelenggara Perjalanan Ibadah Umrah (PPIU) dari Kementerian Agama RI, sehingga perjalanan Anda 100% legal dan terjamin keamanannya.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-sand-50 rounded-2xl border border-sand-200 shadow-sm overflow-hidden transition-colors hover:border-brand-200">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-dark">Berapa DP (Down Payment) untuk mendaftar umroh?</span>
+                        <i class="fas fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0 text-gray-600 text-sm leading-relaxed">
+                        <p class="pb-5">Untuk pendaftaran, DP awal cukup Rp 5.000.000,- per jamaah. Dana ini langsung digunakan untuk membooking seat tiket pesawat agar jadwal Anda terjamin.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-sand-50 rounded-2xl border border-sand-200 shadow-sm overflow-hidden transition-colors hover:border-brand-200">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-dark">Apakah tersedia pembayaran cicilan / tabungan umroh?</span>
+                        <i class="fas fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0 text-gray-600 text-sm leading-relaxed">
+                        <p class="pb-5">Tentu saja. Kami bekerja sama dengan Bank Syariah Nasional untuk program Tabungan Umroh dan pembiayaan umroh syariah (cicilan) tanpa riba dan denda.</p>
+                    </div>
+                </div>
+
+                <div class="bg-sand-50 rounded-2xl border border-sand-200 shadow-sm overflow-hidden transition-colors hover:border-brand-200">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-dark">Apakah nanti di sana ada yang mendampingi?</span>
+                        <i class="fas fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0 text-gray-600 text-sm leading-relaxed">
+                        <p class="pb-5">Pasti. Setiap rombongan keberangkatan kami akan didampingi oleh 1 Tour Leader dari keberangkatan Jakarta, dan 1 Ustadz Muthawif (pembimbing ibadah) yang akan menyambut dan membimbing secara penuh selama di Tanah Suci.</p>
+                    </div>
+                </div>
+
+                <div class="bg-sand-50 rounded-2xl border border-sand-200 shadow-sm overflow-hidden transition-colors hover:border-brand-200">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-dark">Bagaimana proses pendaftarannya?</span>
+                        <i class="fas fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0 text-gray-600 text-sm leading-relaxed">
+                        <p class="pb-5">Anda bisa menghubungi admin kami via WhatsApp. Setelah memilih jadwal dan paket, serahkan scan Paspor & KTP, bayar DP, dan kursi Anda sudah aman. Kami akan memandu langkah selanjutnya hingga manasik.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 10. FINAL CTA SECTION ================= -->
+    <section class="py-20 bg-white border-t border-sand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-islamic-gradient rounded-[3rem] p-10 md:p-16 text-center border border-brand-100 relative overflow-hidden shadow-[0_20px_50px_rgba(5,150,105,0.06)]">
+                <!-- Background decoration -->
+                <div class="absolute -top-32 -left-32 w-80 h-80 bg-white/80 rounded-full blur-3xl z-0"></div>
+                <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-gold-200/40 rounded-full blur-3xl z-0"></div>
+                
+                <div class="relative z-10 max-w-2xl mx-auto glass-card p-10 rounded-[2.5rem] border-white">
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-dark mb-4 tracking-tight">Siap Menjadi Tamu Allah?</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">Konsultasikan rencana perjalanan spiritual Anda dan keluarga bersama tim profesional kami sekarang juga.</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="https://wa.link/i8w855" target="_blank" class="px-8 py-4 text-base font-bold rounded-full text-white bg-brand-600 hover:bg-brand-700 shadow-[0_8px_20px_rgba(5,150,105,0.3)] transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp text-xl"></i> Konsultasi Gratis
+                        </a>
+                        <a href="#paket" class="px-8 py-4 text-base font-bold rounded-full text-brand-700 bg-white border border-brand-200 hover:bg-brand-50 transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                            Lihat Paket
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 11. FOOTER ================= -->
+    <footer class="bg-dark text-white pt-16 pb-8 border-t-4 border-gold-500 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-10">
+                <!-- Brand Info -->
+                <div class="md:col-span-4 flex flex-col items-start">
+                    <div class="flex items-center gap-2 mb-5 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-700 text-white rounded-xl flex items-center justify-center font-bold text-lg rotate-3 shadow-glow-brand">
+                            <i class="fas fa-kaaba -rotate-3 text-xl"></i>
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight text-white">
+                            UP2 <span class="font-light text-brand-400">Safar Travel</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">Sahabat terpercaya untuk mewujudkan perjalanan ibadah umroh dan wisata halal Anda dengan pengalaman premium dan penuh keberkahan.</p>
+                    <div class="flex gap-4">
+                        <a href="https://wa.link/i8w855" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-500 transition-colors"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gradient-to-tr hover:from-yellow-400 hover:via-pink-500 hover:to-purple-600 transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div class="md:col-span-2 md:col-start-6">
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-widest opacity-90">Layanan</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#paket" class="hover:text-gold-400 transition-colors">Umroh Reguler</a></li>
+                        <li><a href="#paket" class="hover:text-gold-400 transition-colors">Umroh VIP</a></li>
+                        <li><a href="#paket" class="hover:text-gold-400 transition-colors">Umroh Plus Turki</a></li>
+                        <li><a href="#paket" class="hover:text-gold-400 transition-colors">Private Family</a></li>
+                        <li><a href="#paket" class="hover:text-gold-400 transition-colors">Badal Umroh</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Links 2 -->
+                <div class="md:col-span-2">
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-widest opacity-90">Perusahaan</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#tentang" class="hover:text-gold-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#jadwal" class="hover:text-gold-400 transition-colors">Jadwal Keberangkatan</a></li>
+                        <li><a href="#galeri" class="hover:text-gold-400 transition-colors">Galeri Perjalanan</a></li>
+                        <li><a href="#testimoni" class="hover:text-gold-400 transition-colors">Testimonial</a></li>
+                        <li><a href="#faq" class="hover:text-gold-400 transition-colors">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-widest opacity-90">Kantor Pusat</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-gold-500 mt-1 mr-3"></i>
+                            <span>Gedung UP2 Center Lt. 3<br>Jl. Travel Mewah No. 99, Jakarta Selatan 12110</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-gold-500 mt-1 mr-3"></i>
+                            <div>
+                                <p>Senin - Jumat: 09.00 - 17.00</p>
+                                <p>Sabtu: 09.00 - 14.00</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gold-500 mr-3"></i>
+                            <span>info@up2safar.com</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- Mini CTA Footer -->
+                    <div class="mt-8">
+                        <a href="https://wa.link/i8w855" target="_blank" class="inline-flex items-center justify-center px-5 py-2.5 bg-white/10 hover:bg-brand-600 border border-white/10 rounded-full text-xs font-bold text-white transition-all transform hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(5,150,105,0.4)] group/cta">
+                            <i class="fab fa-whatsapp mr-2 text-brand-400 text-sm group-hover/cta:animate-pulse"></i> Konsultasi Gratis via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Legal Trust Banner -->
+            <div class="w-full text-center mb-6 pt-8 border-t border-gray-800/80">
+                <p class="text-[10px] md:text-xs text-brand-400 font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase mb-4 opacity-90 flex flex-wrap justify-center gap-x-4 gap-y-2">
+                    <span class="whitespace-nowrap"><i class="fas fa-shield-alt mr-1"></i> Travel Resmi Kemenag</span> <span class="hidden sm:inline text-gray-600">•</span> 
+                    <span class="whitespace-nowrap"><i class="fas fa-plane-departure mr-1"></i> Partner Maskapai Resmi</span> <span class="hidden sm:inline text-gray-600">•</span> 
+                    <span class="whitespace-nowrap"><i class="fas fa-star mr-1"></i> Jaminan Hotel Premium</span>
+                </p>
+            </div>
+            
+            <!-- Copyright & Branding -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <div>
+                    <div class="text-xs text-gray-500 font-medium tracking-wide mb-1">
+                        &copy; <span id="current-year"></span> UP2 WebKit by UP2 Digi-App. All rights reserved.
+                    </div>
+                    <a href="https://wa.link/i8w855" target="_blank" class="block text-[10px] font-bold text-gold-500 drop-shadow-[0_0_8px_#f59e0b] uppercase tracking-widest hover:text-gold-400 transition-colors">Part of UP2 Digital Ecosystem</a>
+                </div>
+                <div class="text-right">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= 12. FLOATING WHATSAPP ================= -->
+    <div class="fixed bottom-8 right-6 z-[100] flex flex-col items-end gap-2 group">
+        <!-- Tooltip -->
+        <div class="bg-white text-dark text-[10px] font-bold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0 relative uppercase tracking-wider border border-gray-100">
+            Chat Admin Travel
+            <div class="absolute -bottom-1 right-5 w-2 h-2 bg-white rotate-45 border-r border-b border-gray-100"></div>
+        </div>
+        <!-- Button -->
+        <a href="https://wa.link/i8w855" target="_blank" class="bg-brand-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(5,150,105,0.4)] hover:bg-brand-700 transition-all transform hover:scale-110 relative wa-float group-hover:shadow-[0_0_30px_rgba(5,150,105,0.6)] border-2 border-white/20">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-40 animate-ping"></span>
+            <i class="fab fa-whatsapp text-3xl relative z-10"></i>
+        </a>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Interaction
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+                nav.classList.remove('h-20');
+                nav.classList.add('h-16');
+            } else {
+                nav.classList.remove('scrolled');
+                nav.classList.add('h-20');
+                nav.classList.remove('h-16');
+            }
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                if (!targetId) return;
+                
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    const y = targetElement.getBoundingClientRect().top + window.scrollY - 80;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // FAQ Accordion Logic
+        const faqButtons = document.querySelectorAll('.faq-btn');
+        faqButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Close all other
+                faqButtons.forEach(otherBtn => {
+                    if (otherBtn !== btn) {
+                        otherBtn.nextElementSibling.classList.remove('open');
+                        otherBtn.querySelector('.faq-icon').classList.remove('open');
+                        otherBtn.classList.remove('text-brand-600');
+                    }
+                });
+
+                // Toggle current
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('.faq-icon');
+                content.classList.toggle('open');
+                icon.classList.toggle('open');
+                this.classList.toggle('text-brand-600');
+            });
+        });
+
+        // Mock Countdown Timer (for aesthetic promo)
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+            const diff = endOfDay - now;
+
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+
+            document.getElementById('hours').innerText = h < 10 ? '0'+h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0'+m : m;
+        }
+        setInterval(updateCountdown, 60000); 
+        updateCountdown();
+
+        // Set Current Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
